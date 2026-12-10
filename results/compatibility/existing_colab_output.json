@@ -1,0 +1,35 @@
+{
+  "source_url": "https://colab.research.google.com/drive/14G3GsnNr9G2SNVdcnNXhKMo0X-OAfe2I",
+  "source_sha256": "e805aec94d0369cbad3816057d8f793e1f37b2210f71e3a6de0273cd9bfc9c3a",
+  "evidence_type": "saved notebook outputs; not executed by agent",
+  "cells": [
+    {
+      "cell_index": 0,
+      "execution_count": 1,
+      "output_text": [
+        "Thu Dec 10 08:58:45 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   57C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+      ]
+    },
+    {
+      "cell_index": 1,
+      "execution_count": 2,
+      "output_text": [
+        "Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\nPyTorch: 2.14.1+cu130\nCUDA: True\nGPU: Tesla T4\nVRAM: 14.56 GiB\nBF16: True\nFree disk: 112.54 GiB\n"
+      ]
+    },
+    {
+      "cell_index": 2,
+      "execution_count": 3,
+      "output_text": [
+        "Mounted at /content/drive\n"
+      ]
+    },
+    {
+      "cell_index": 3,
+      "execution_count": 4,
+      "output_text": [
+        "Project storage: /content/drive/MyDrive/Sleeper-CROW-Lab\n"
+      ]
+    }
+  ]
+}

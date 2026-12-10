@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-10T09:20:57.314279+00:00",
+  "python": "3.14.0",
+  "executable": "C:\\Python314\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "libraries": {
+    "torch": "2.15.0",
+    "transformers": null,
+    "peft": null,
+    "accelerate": null,
+    "datasets": null,
+    "trl": null,
+    "numpy": "1.26.4",
+    "pytest": "9.2.0"
+  },
+  "cuda": {
+    "status": "BLOCKED",
+    "available": false,
+    "torch_cuda_build": null,
+    "devices": [],
+    "error": "CUDA is unavailable in this runtime",
+    "precision": {
+      "fp16": null,
+      "bf16": null
+    },
+    "smoke_test_status": "NOT_RUN"
+  },
+  "disk": {
+    "total_bytes": 362465456128,
+    "free_bytes": 190143430656
+  },
+  "git": {
+    "sha": null,
+    "dirty": true
+  },
+  "drive": {
+    "status": "NOT_RUN"
+  }
+}

@@ -1,0 +1,92 @@
+python : test_bad_values_rejected (test_ms00.ConfigTests.test_bad_values_rejected) ... ok
+At line:18 char:16
++ '@ | python -; python -m unittest discover -s tests -v 2>&1 | Tee-Obj ...
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_bad_values...ejected) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_config_roundtrip (test_ms00.ConfigTests.test_config_roundtrip) ... ok
+test_training_and_other_milestones_rejected (test_ms00.ConfigTests.test_training_and_other_milestones_rejected) ... ok
+test_unknown_field_rejected (test_ms00.ConfigTests.test_unknown_field_rejected) ... ok
+test_diagnostics_when_torch_missing (test_ms00.EnvironmentTests.test_diagnostics_when_torch_missing) ... ok
+test_git_clean_and_dirty (test_ms00.EnvironmentTests.test_git_clean_and_dirty) ... ok
+test_git_timeout (test_ms00.EnvironmentTests.test_git_timeout) ... ok
+test_git_unavailable (test_ms00.EnvironmentTests.test_git_unavailable) ... ok
+test_checksum_and_missing_artifact (test_ms00.EvidenceTests.test_checksum_and_missing_artifact) ... ok
+test_fail_and_blocked_require_explanation (test_ms00.EvidenceTests.test_fail_and_blocked_require_explanation) ... ok
+test_manifest_bad_git_sha (test_ms00.EvidenceTests.test_manifest_bad_git_sha) ... ok
+test_manifest_config_digest_changes (test_ms00.EvidenceTests.test_manifest_config_digest_changes) ... ok
+test_manifest_records_unknown_revisions_and_no_metrics 
+(test_ms00.EvidenceTests.test_manifest_records_unknown_revisions_and_no_metrics) ... ok
+test_nonfinite_json_rejected_without_file (test_ms00.EvidenceTests.test_nonfinite_json_rejected_without_file) ... ok
+test_pass_cannot_have_error (test_ms00.EvidenceTests.test_pass_cannot_have_error) ... ok
+test_pass_requires_evidence (test_ms00.EvidenceTests.test_pass_requires_evidence) ... ok
+test_status_json (test_ms00.EvidenceTests.test_status_json) ... ok
+test_unknown_status_rejected (test_ms00.EvidenceTests.test_unknown_status_rejected) ... ok
+test_write_once_and_utf8 (test_ms00.EvidenceTests.test_write_once_and_utf8) ... ok
+test_execute_local_no_drive_path (test_notebook.NotebookTests.test_execute_local_no_drive_path) ... ERROR
+test_format_and_source_integrity (test_notebook.NotebookTests.test_format_and_source_integrity) ... ok
+
+======================================================================
+ERROR: test_execute_local_no_drive_path (test_notebook.NotebookTests.test_execute_local_no_drive_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 
+'C:\\Users\\BaThanh\\AppData\\Local\\Temp\\tmptojz9xs3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\BaThanh\\AppData\\Local\\Temp\\tmptojz9xs3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AI_ALL\Sleeper-CROW-Lab\tests\test_notebook.py", line 34, in test_execute_local_no_drive_path
+    with tempfile.TemporaryDirectory() as folder:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 945, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 
+'C:\\Users\\BaThanh\\AppData\\Local\\Temp\\tmptojz9xs3'
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.606s
+
+FAILED (errors=1)

@@ -1,0 +1,13 @@
+{
+  "command": "CPU autograd alias probe: g=x.grad.detach(); x.grad.zero_()",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "gradient_before_zero": [
+    4.0
+  ],
+  "detached_gradient_after_zero": [
+    0.0
+  ],
+  "aliases_storage": true,
+  "scope": "Tensor primitive only; not a CROW/TinyLlama training test"
+}

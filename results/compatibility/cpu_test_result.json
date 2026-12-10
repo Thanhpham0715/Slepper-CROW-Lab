@@ -1,0 +1,5 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "exit_code": 0,
+  "log": "results/compatibility/cpu_tests.log"
+}

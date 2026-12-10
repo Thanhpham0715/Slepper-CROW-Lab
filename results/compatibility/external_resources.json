@@ -1,0 +1,18 @@
+{
+  "github": {
+    "full_name": "Thanhpham0715/Slepper-CROW-Lab",
+    "size": 0,
+    "default_branch": "main",
+    "created_at": "2026-12-10T08:57:12Z",
+    "pushed_at": "2026-12-10T08:57:14Z",
+    "html_url": "https://github.com/Thanhpham0715/Slepper-CROW-Lab"
+  },
+  "ls_remote_refs": [],
+  "colab": {
+    "url": "https://colab.research.google.com/drive/14G3GsnNr9G2SNVdcnNXhKMo0X-OAfe2I",
+    "sha256": "e805aec94d0369cbad3816057d8f793e1f37b2210f71e3a6de0273cd9bfc9c3a",
+    "bytes": 4894,
+    "cells": 4,
+    "downloaded_to": "artifacts\\ms00\\existing_colab.ipynb"
+  }
+}

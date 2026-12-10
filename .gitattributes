@@ -1,0 +1,4 @@
+# Preserve the exact bytes used by provenance checksums on Windows and Colab.
+* -text whitespace=cr-at-eol
+# Recorded console output retains its original trailing spaces.
+results/compatibility/*.log -whitespace

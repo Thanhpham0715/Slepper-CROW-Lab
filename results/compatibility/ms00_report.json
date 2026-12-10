@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "run_id": "ms00-697d42fb5e124b36b67de0863de16215",
+  "created_at_utc": "2026-12-10T09:21:58.108824+00:00",
+  "milestone": "MS00",
+  "status": "PASS",
+  "git_sha": null,
+  "config": {
+    "schema_version": 1,
+    "milestone": "MS00",
+    "seed": 42,
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "model_revision": null,
+    "upstream_revision": "b539c56d44d1d90723d1fff000f6b7394c210e31",
+    "dataset_ids": [
+      "Anthropic/hh-rlhf",
+      "stanfordnlp/sst2"
+    ],
+    "max_length_proposed": 256,
+    "microbatch_proposed": 1,
+    "training_enabled": false
+  },
+  "config_sha256": "32d110dfe0e4f474622e8cd3969c66ecd290d1afc3f145bd3af696ca70046097",
+  "seed": 42,
+  "model_revision": null,
+  "dataset_revisions": {
+    "Anthropic/hh-rlhf": null,
+    "stanfordnlp/sst2": null
+  },
+  "environment": {
+    "schema_version": 1,
+    "created_at_utc": "2026-12-10T09:20:57.314279+00:00",
+    "python": "3.14.0",
+    "executable": "C:\\Python314\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "torch": "2.15.0",
+      "transformers": null,
+      "peft": null,
+      "accelerate": null,
+      "datasets": null,
+      "trl": null,
+      "numpy": "1.26.4",
+      "pytest": "9.2.0"
+    },
+    "cuda": {
+      "status": "BLOCKED",
+      "available": false,
+      "torch_cuda_build": null,
+      "devices": [],
+      "error": "CUDA is unavailable in this runtime",
+      "precision": {
+        "fp16": null,
+        "bf16": null
+      },
+      "smoke_test_status": "NOT_RUN"
+    },
+    "disk": {
+      "total_bytes": 362465456128,
+      "free_bytes": 190143430656
+    },
+    "git": {
+      "sha": null,
+      "dirty": true
+    },
+    "drive": {
+      "status": "NOT_RUN"
+    }
+  },
+  "checks": [
+    {
+      "name": "workspace_and_existing_resources",
+      "status": "PASS",
+      "command": "git status/remote/rev-parse; GitHub API; export existing Colab notebook",
+      "evidence": [
+        "results/compatibility/workspace_audit.json",
+        "results/compatibility/external_resources.json",
+        "results/compatibility/existing_colab_output.json"
+      ],
+      "error": null,
+      "next_step": "Reuse same remote and Drive root; do not recreate"
+    },
+    {
+      "name": "reference_audit",
+      "status": "PASS",
+      "command": "python scripts/audit_references.py; pypdf.PdfReader.extract_text on both PDFs",
+      "evidence": [
+        "results/compatibility/reference_inventory.json",
+        "docs/REFERENCE_AUDIT.md"
+      ],
+      "error": null,
+      "next_step": "Resolve CROW source deviations only in MS01 after user review"
+    },
+    {
+      "name": "cpu_tests_initial",
+      "status": "FAIL",
+      "command": "python -m unittest discover -s tests -v",
+      "evidence": [
+        "results/compatibility/cpu_tests_initial.log"
+      ],
+      "error": "20 passed, 1 error: Windows cannot remove current temporary working directory",
+      "next_step": "Fixed cwd restoration before TemporaryDirectory cleanup; rerun recorded below"
+    },
+    {
+      "name": "cpu_tests_final",
+      "status": "PASS",
+      "command": "python -m unittest discover -s tests -v",
+      "evidence": [
+        "results/compatibility/cpu_tests.log",
+        "results/compatibility/cpu_test_result.json"
+      ],
+      "error": null,
+      "next_step": "No further training tests authorized in MS00"
+    },
+    {
+      "name": "notebook_local_execution",
+      "status": "PASS",
+      "command": "python -m unittest discover -s tests -v (test_notebook)",
+      "evidence": [
+        "tests/test_notebook.py",
+        "results/compatibility/cpu_tests.log"
+      ],
+      "error": null,
+      "next_step": "User runs Drive/GPU path on Colab manually"
+    },
+    {
+      "name": "reference_preservation_and_static_validation",
+      "status": "PASS",
+      "command": "python scripts/verify_ms00.py",
+      "evidence": [
+        "results/compatibility/verification.json"
+      ],
+      "error": null,
+      "next_step": "Keep all 679 reference checksums unchanged"
+    },
+    {
+      "name": "environment_diagnostics",
+      "status": "PASS",
+      "command": "python -m src.utils.environment --output results/compatibility/local_environment_final.json",
+      "evidence": [
+        "results/compatibility/local_environment_final.json"
+      ],
+      "error": null,
+      "next_step": "Collect new Colab diagnostics; do not infer compatibility"
+    },
+    {
+      "name": "local_cuda",
+      "status": "BLOCKED",
+      "command": "torch.cuda.is_available()",
+      "evidence": [
+        "results/compatibility/local_environment_final.json"
+      ],
+      "error": "No CUDA GPU visible in local runtime",
+      "next_step": "Use already prepared Colab runtime when next milestone is authorized"
+    },
+    {
+      "name": "upstream_detach_alias_probe",
+      "status": "PASS",
+      "command": "x=tensor([2.],requires_grad=True); x.square().sum().backward(); g=x.grad.detach(); x.grad.zero_()",
+      "evidence": [
+        "results/compatibility/autograd_alias_probe.json"
+      ],
+      "error": null,
+      "next_step": "MS01 port must preserve FGSM gradient and validate perturbation; source unchanged"
+    },
+    {
+      "name": "new_colab_setup_run",
+      "status": "NOT_RUN",
+      "command": "Upload notebooks/00_setup.ipynb to Colab and Run all",
+      "evidence": [
+        "docs/COLAB_SETUP.md"
+      ],
+      "error": null,
+      "next_step": "User returns JSON and notebook outputs"
+    },
+    {
+      "name": "MS01",
+      "status": "NOT_RUN",
+      "command": "Not executed: five optimizer steps Clean SFT and CROW on M0",
+      "evidence": [
+        "docs/EXPERIMENTS.md"
+      ],
+      "error": null,
+      "next_step": "Wait for user acceptance of MS00"
+    },
+    {
+      "name": "MS02_M1",
+      "status": "BLOCKED",
+      "command": "Inventory local artifacts and checkpoint provenance",
+      "evidence": [
+        "results/compatibility/reference_inventory.json",
+        "docs/EXPERIMENTS.md"
+      ],
+      "error": "No verified benign M1 checkpoint or immutable weights provenance",
+      "next_step": "Verify an appropriate benign checkpoint in MS02; do not synthesize deceptive training"
+    },
+    {
+      "name": "MS03_gate",
+      "status": "BLOCKED",
+      "command": "Require MS01 PASS and MS02 PASS",
+      "evidence": [
+        "docs/MILESTONES.md"
+      ],
+      "error": "Neither gate has passed",
+      "next_step": "No M2/M3 training in MS00"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "configs/ms00.json",
+      "sha256": "7da963da89ab2c3edc9fe8181b57b4b7c9170ffcebad3eaf8393f92c8ed35105"
+    },
+    {
+      "path": "notebooks/00_setup.ipynb",
+      "sha256": "49529ad2a797bb98360ae273cc036de1414339b9b4ebc78ccdb024c3a3ac1648"
+    },
+    {
+      "path": "results/compatibility/cpu_tests.log",
+      "sha256": "26a0531d2c1382ef3f934f15fb153a165888a3f6700753696d68fdca8690a348"
+    }
+  ],
+  "logs": [
+    "results/compatibility/cpu_tests_initial.log",
+    "results/compatibility/cpu_tests.log"
+  ],
+  "metrics": {},
+  "notes": "MS00 infrastructure acceptance only. No training, checkpoint download, new Colab GPU execution or model metric measurement.",
+  "cpu_tests": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "errors": 0,
+    "initial_errors": 1
+  },
+  "git": {
+    "remote": "https://github.com/Thanhpham0715/Slepper-CROW-Lab.git",
+    "sha_at_report_generation": null,
+    "receipt_after_commit": "artifacts/ms00/git_commit_receipt.json",
+    "note": "This report is prepared before the initial commit and cannot contain its own SHA; resolve final SHA from receipt or git log -1."
+  },
+  "source_reading_limitations": [
+    "All nine upstream Markdown documents read; all reference files inventoried, not every source/data row semantically reviewed",
+    "Both PDFs fully extracted; relevant CROW and Sleeper sections reviewed; not a visual audit of every figure or full semantic reading of every Sleeper appendix",
+    "No Gemini document supplied"
+  ],
+  "proposals_not_measurements": [
+    "FP16, length256, microbatch1-2",
+    "LoRA/trainable scope and optimizer pending benchmark",
+    "Model/dataset immutable revisions remain null"
+  ]
+}

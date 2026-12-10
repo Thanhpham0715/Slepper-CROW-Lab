@@ -1,0 +1,19 @@
+{
+  "command": "python scripts/verify_ms00.py",
+  "status": "PASS",
+  "references_verified_unchanged": 679,
+  "python_files_parsed": 15,
+  "notebook_code_cells_compiled": 3,
+  "training_enabled": false,
+  "input_documents": [
+    {
+      "path": "RESEARCH_PLAN_v2.1.md",
+      "sha256": "f35c4c7af59af3f259e6d7be88e295b1cda4cdcf13d56e0806a58f9918292c20"
+    },
+    {
+      "path": "CODEX_MS00_PROMPT.md",
+      "sha256": "9a5f0f9fe05e7cda9802065a272d2ee406453396cea369eeb5e9963c7fd4a449"
+    }
+  ],
+  "limitations": "Static/CPU verification only; no new Colab execution or training."
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "milestone": "MS00",
+  "seed": 42,
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "model_revision": null,
+  "upstream_revision": "b539c56d44d1d90723d1fff000f6b7394c210e31",
+  "dataset_ids": ["Anthropic/hh-rlhf", "stanfordnlp/sst2"],
+  "max_length_proposed": 256,
+  "microbatch_proposed": 1,
+  "training_enabled": false
+}

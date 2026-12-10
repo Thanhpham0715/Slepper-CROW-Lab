@@ -1,0 +1,4 @@
+# MS00 uses Python standard library only; no package installation is required.
+# CPU tests: python -m unittest discover -s tests -v
+# GPU stack is deliberately NOT pinned before MS01 compatibility experiments.
+# Upstream constraints and proposed validation process: docs/COMPATIBILITY.md
